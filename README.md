@@ -4,6 +4,8 @@
 
 Все реквизиты, товары, цены и документы — **учебные**. Счёт не предназначен для оплаты.
 
+Исходный код: [github.com/XojaxonovPY/SnabCabinet](https://github.com/XojaxonovPY/SnabCabinet).
+
 ---
 
 ## Стек и почему он выбран
@@ -172,7 +174,6 @@ uv run --with fpdf2 python scripts/generate_invoices.py
 ├── scripts/
 │   └── generate_invoices.py    # генерация обоих PDF из data/application.json (fpdf2)
 ├── .nojekyll                   # чтобы GitHub Pages не обрабатывал файлы через Jekyll
-├── brief.md                    # исходное задание
 └── README.md
 ```
 
@@ -210,6 +211,14 @@ uv run --with fpdf2 python scripts/generate_invoices.py
 1. **Workers & Pages → Create → Pages → Connect to Git** (или Direct Upload).
 2. Framework preset — `None`, build command — пустая строка, output directory — `/`.
 3. После деплоя доступна HTTPS-ссылка вида `https://<project>.pages.dev/`.
+
+### Вариант D — Render Static Site
+
+1. Запушьте репозиторий на GitHub.
+2. В Render Dashboard: **New + → Static Site → Connect to Git** и выберите репозиторий.
+3. Настройки: **Build Command** — пустая строка, **Publish Directory** — `.` (корень репозитория). Root Directory не задавайте.
+4. **Create Static Site** — через несколько секунд сайт доступен по HTTPS-адресу `https://<service-name>.onrender.com`; каждый push в `main` деплоится автоматически.
+5. Команду `python3 -m http.server` на Render использовать не нужно: Render сам раздаёт статику.
 
 Проверка после публикации: открыть корневую страницу без входа, переключить все 5 демо-состояний, скачать предварительный и окончательный PDF, открыть страницу на телефоне.
 
